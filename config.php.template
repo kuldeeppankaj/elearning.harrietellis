@@ -1,0 +1,37 @@
+<?php
+// Moodle configuration TEMPLATE. Copy to config.php on the server and replace every {{PLACEHOLDER}}.
+// Never commit the real config.php: it holds the database password and the password salt.
+
+unset($CFG);
+global $CFG;
+$CFG = new stdClass();
+
+$CFG->dbtype    = 'mysqli';
+$CFG->dblibrary = 'native';
+$CFG->dbhost    = '{{DB_HOST}}';
+$CFG->dbname    = '{{DB_NAME}}';
+$CFG->dbuser    = '{{DB_USER}}';
+$CFG->dbpass    = '{{DB_PASSWORD}}';
+$CFG->prefix    = 'mdl_';
+$CFG->dboptions = array(
+    'dbpersist'   => 0,
+    'dbport'      => '',
+    'dbsocket'    => '',
+    // Must match the database. The local test used utf8mb4_unicode_ci on MySQL 8.4.
+    'dbcollation' => '{{DB_COLLATION}}',
+);
+
+$CFG->wwwroot   = '{{SITE_URL}}';            // for example https://elearning.harrietellis.com
+$CFG->dataroot  = '{{DATAROOT_PATH}}';       // outside the web folder, writable by the web server
+$CFG->admin     = 'admin';
+$CFG->directorypermissions = 02777;
+
+// MUST be the salt of the live site. The legacy password bridge (local/legacypw) needs the same value
+// to recognise the old passwords. A different salt locks those users out until they reset.
+$CFG->passwordsaltmain = '{{LIVE_PASSWORD_SALT}}';
+
+// Recommended: run scheduled tasks from the command line only (cron every minute).
+// $CFG->cronclionly = true;
+
+require_once(__DIR__ . '/lib/setup.php'); // Do not edit.
+// There is no php closing tag in this file, it is intentional.

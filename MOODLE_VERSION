@@ -1,0 +1,15 @@
+Moodle core is NOT stored in this repository. Install the official release below and verify it.
+
+release      : 4.5.17+ (Build: 20261215)
+version      : 2024100717.01
+php          : 8.1 to 8.3 supported by this release (tested on 8.3.30)
+database     : MySQL 8.4+ (tested 8.4.3)
+official zip : moodle-latest-405.zip  (https://download.moodle.org/)
+sha256       : 171648b11738b23eeecf5b0f00dc84e7f35d165d30d27f9eaf67d28ee8978b6f
+
+Note: "moodle-latest-405.zip" is a moving name. moodle.org replaces it with newer 4.5.x builds,
+so a download made later will not match this sha256. Use the archived copy of this exact build,
+or tell the developer to re-verify the new build with the core-integrity comparison before use.
+
+The only addition to the official files is local/legacypw (this repository).
+Next target of the project: Moodle 5.3 LTS on PHP 8.3 (plugin then lives in public/local/legacypw).

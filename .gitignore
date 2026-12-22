@@ -1,20 +1,8 @@
-# Only deployable custom files live in this repository.
-# Never commit these:
-config.php
-moodledata/
-*.sql
-*.sql.gz
-*.tar.gz
-*.zip
-*.log
-*.local.*
-.env
-*.key
-secret/
-
-# Moodle core is installed from the official release (see MOODLE_VERSION), not stored here.
-/admin/
-/lib/
-/mod/
-/theme/boost/
-/vendor/
+# Never commit the real configuration, data, dumps or keys (root level only, so Moodle's own files stay intact).
+/config.php
+/moodledata/
+/secret/
+/*.sql
+/*.sql.gz
+/*.tar.gz
+/.env

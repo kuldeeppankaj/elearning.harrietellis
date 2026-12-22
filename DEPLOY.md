@@ -1,20 +1,21 @@
 # Deploy notes: elearning.harrietellis (Moodle 4.5.17+ on PHP 8.3)
 
-This repository holds only the **custom, deployable** files. Moodle core, data, dumps and secrets are not here.
+This repository holds everything the **web folder** needs: the complete Moodle 4.5.17+ code (official files) plus our plugin. Data, dumps, the real `config.php` and secrets are not here.
 
 | In this repository | Purpose |
 |---|---|
+| Moodle code folders and root files | The official Moodle 4.5.17+ release, unchanged (see `MOODLE_VERSION`). Developer-only files are left out. |
 | `local/legacypw/` | Password bridge: users keep signing in with the password they had before the Moodle 4.3 upgrade step (which replaces every old md5 hash with a random one). No core edit. |
 | `config.php.template` | Config with placeholders. Becomes `config.php` on the server (never committed). |
-| `MOODLE_VERSION` | The exact official release to install, with its sha256. |
+| `MOODLE_VERSION` | The exact official release, with its sha256 and what was left out. |
 | `.gitignore` | Keeps config, data, dumps and keys out of git. |
 
 ## 1. Requirements
 PHP 8.1 to 8.3 (tested 8.3.30) with curl, fileinfo, gd, intl, mbstring, exif, mysqli, openssl, soap, sodium, zip, opcache; `max_input_vars` of at least 5000; MySQL 8.4+; HTTPS; cron every minute; Ghostscript if PDF annotation is used.
 
 ## 2. Code
-1. Download the official release named in `MOODLE_VERSION` and verify its sha256 (see the note there).
-2. Extract it as the web root. Copy `local/legacypw` into its `local/` folder (for Moodle 5.x: `public/local/legacypw`).
+1. Check out this repository as the web root (the plugin is already in `local/legacypw`; for Moodle 5.x it moves to `public/local/legacypw`).
+2. Optional proof: compare it with the official release named in `MOODLE_VERSION` (sha256 there).
 3. Create `config.php` from `config.php.template`. Use the **live** `passwordsaltmain`: a different salt locks out the users who rely on the bridge.
 
 ## 3. Data

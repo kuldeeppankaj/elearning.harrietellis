@@ -1,15 +1,19 @@
-Moodle core is NOT stored in this repository. Install the official release below and verify it.
+This repository contains the complete deployable Moodle code of the release below (official files,
+unchanged, plus local/legacypw). Developer-only files and config.php are left out on purpose.
 
 release      : 4.5.17+ (Build: 20261215)
 version      : 2024100717.01
 php          : 8.1 to 8.3 supported by this release (tested on 8.3.30)
 database     : MySQL 8.4+ (tested 8.4.3)
-official zip : moodle-latest-405.zip  (https://download.moodle.org/)
+official zip : moodle-latest-405.zip  (https://download.moodle.org/), used only to prove the code here is unchanged
 sha256       : 171648b11738b23eeecf5b0f00dc84e7f35d165d30d27f9eaf67d28ee8978b6f
 
 Note: "moodle-latest-405.zip" is a moving name. moodle.org replaces it with newer 4.5.x builds,
-so a download made later will not match this sha256. Use the archived copy of this exact build,
-or tell the developer to re-verify the new build with the core-integrity comparison before use.
+so a download made later will not match this sha256.
 
-The only addition to the official files is local/legacypw (this repository).
+Verified 18-12-2026: 29,117 of 29,117 official files identical to the tested site, 0 different.
+The only addition to the official files is local/legacypw. Left out of this repository: config.php,
+root-level developer files (.github, .grunt, lint and build configs, Gruntfile.js, package.json,
+npm-shrinkwrap.json, phpcs/phpunit/behat dist files, README, CONTRIBUTING, UPGRADING, INSTALL.txt,
+TRADEMARK.txt, security.txt, the MDL-*.yml notes), which a running site does not need.
 Next target of the project: Moodle 5.3 LTS on PHP 8.3 (plugin then lives in public/local/legacypw).
